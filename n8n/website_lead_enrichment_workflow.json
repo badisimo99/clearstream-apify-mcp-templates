@@ -1,0 +1,52 @@
+{
+  "name": "Website Contact, Tech Stack & LLM Markdown Enricher (Clearstream Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~website-contact-tech-markdown-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://apify.com\", \"https://basecamp.com\"],\n  \"maxPagesPerDomain\": 3,\n  \"includeMarkdown\": true,\n  \"extractEmails\": true,\n  \"extractPhones\": true,\n  \"extractSocials\": true,\n  \"detectTechStack\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "website-crawl",
+      "name": "Clearstream Website Contact & Tech API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300],
+      "notes": "Set HTTP Header Auth: Name = Authorization, Value = Bearer YOUR_APIFY_API_TOKEN. Actor page: https://apify.com/clearstream/website-contact-tech-markdown-api"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Clearstream Website Contact & Tech API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

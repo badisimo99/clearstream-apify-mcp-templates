@@ -1,0 +1,86 @@
+{
+  "name": "Competitor Ad Spy — Google Ads & LinkedIn Ad Library (Clearstream Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "weekly-trigger",
+      "name": "Weekly Monday Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~google-ads-transparency-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"queries\": [\"hubspot.com\", \"stripe.com\"],\n  \"region\": \"US\",\n  \"format\": \"ALL\",\n  \"maxCreatives\": 25\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "google-ads-spy",
+      "name": "Clearstream Google Ads Transparency API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 200],
+      "notes": "Set HTTP Header Auth: Name = Authorization, Value = Bearer YOUR_APIFY_API_TOKEN. Actor page: https://apify.com/clearstream/google-ads-transparency-api"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~linkedin-ad-library-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"advertisers\": [\"HubSpot\", \"Stripe\"],\n  \"countries\": [\"US\", \"DE\"],\n  \"dateOption\": \"last-30-days\",\n  \"maxAdsPerQuery\": 25,\n  \"includeAdDetails\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "linkedin-ads-spy",
+      "name": "Clearstream LinkedIn Ad Library API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 420],
+      "notes": "Set HTTP Header Auth: Name = Authorization, Value = Bearer YOUR_APIFY_API_TOKEN. Actor page: https://apify.com/clearstream/linkedin-ad-library-api"
+    }
+  ],
+  "connections": {
+    "Weekly Monday Trigger": {
+      "main": [
+        [
+          {
+            "node": "Clearstream Google Ads Transparency API",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Clearstream LinkedIn Ad Library API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

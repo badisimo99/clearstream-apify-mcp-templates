@@ -1,0 +1,61 @@
+{
+  "name": "Real-Time LinkedIn Jobs Alerts to Slack / CRM (Clearstream Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~linkedin-jobs-realtime-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": \"AI Engineer\",\n  \"location\": \"United States\",\n  \"publishedAt\": \"r86400\",\n  \"workplaceType\": [\"remote\"],\n  \"sortBy\": \"most_recent\",\n  \"maxResults\": 25,\n  \"includeJobDescription\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-linkedin-jobs",
+      "name": "Fetch Fresh LinkedIn Jobs (No Login)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300],
+      "notes": "Set HTTP Header Auth: Name = Authorization, Value = Bearer YOUR_APIFY_API_TOKEN. Actor page: https://apify.com/clearstream/linkedin-jobs-realtime-api"
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [
+        [
+          {
+            "node": "Fetch Fresh LinkedIn Jobs (No Login)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
