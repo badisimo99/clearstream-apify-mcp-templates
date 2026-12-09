@@ -2,9 +2,12 @@
 
 [![Apify Profile](https://img.shields.io/badge/Apify-%40clearstream-00C2FF?style=for-the-badge)](https://apify.com/clearstream)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.badisimo99%2Fclearstream--mcp-111827?style=for-the-badge)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.badisimo99/clearstream-mcp)
+[![ClearStream Real-Time Web Data MCP connector](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp)
 [![Architecture](https://img.shields.io/badge/Architecture-256MB%20Pure--HTTP%20Standby-10B981?style=for-the-badge)](https://apify.com/clearstream)
 [![MCP Ready](https://img.shields.io/badge/MCP-20%20Native%20%2Fmcp%20Servers-8B5CF6?style=for-the-badge)](#30-second-mcp-setup)
 [![n8n Ready](https://img.shields.io/badge/n8n-Community%20Node%20%2B%208%20Workflows-EA4B71?style=for-the-badge)](#n8n-community-node--workflows)
+
+> **Try online on Glama:** Browse all tools, view the live connector quality score, and test ClearStream MCP directly in your browser using [Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp).
 
 Drop-in **Model Context Protocol (MCP)** server (`packages/clearstream-mcp`), **n8n Community Node** (`packages/n8n-nodes-clearstream`), **8 n8n workflow blueprints**, and **Python / Node.js / cURL** starters for the [`@clearstream`](https://apify.com/clearstream) suite of **20 ultra-fast, pure-HTTP (`256 MB` RAM), cookie-free, Standby-ready, Pay-Per-Event Apify Actors**.
 
