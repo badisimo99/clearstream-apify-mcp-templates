@@ -1,13 +1,8 @@
 {
   "mcpServers": {
-    "clearstream-apify": {
+    "clearstream": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server",
-        "--actors",
-        "clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api"
-      ],
+      "args": ["-y", "clearstream-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
       }

@@ -1,0 +1,88 @@
+{
+  "name": "Clearstream — B2B Domain Contacts + Live MX/SMTP Email Verification Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Clearstream B2B Lead Enrichment + Live MX/SMTP Email Verification\n\n1. Add an **HTTP Header Auth** credential with Name `Authorization` and Value `Bearer YOUR_APIFY_TOKEN` (free `$5/mo` at console.apify.com/settings/integrations).\n2. Edit the target domain list in **Extract Website Contacts & Tech**.\n3. Runs both pure-HTTP Actors (`$0.75/1k` + `$0.35/1k`, `$0` on empty/failed items) and filters to `deliverable` contacts only.",
+        "height": 220,
+        "width": 520
+      },
+      "id": "sticky-setup",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 40]
+    },
+    {
+      "parameters": {},
+      "id": "trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~website-contact-tech-markdown-api/run-sync-get-dataset-items?clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"urls\": [\"https://stripe.com\", \"https://linear.app\"], \"maxPagesPerDomain\": 3 }",
+        "options": { "timeout": 120000 }
+      },
+      "id": "extract-contacts",
+      "name": "Extract Website Contacts & Tech",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const emails = [...new Set($input.all().flatMap(i => Array.isArray(i.json.emails) ? i.json.emails : []))];\nreturn emails.length ? [{ json: { emails } }] : [];"
+      },
+      "id": "dedupe-emails",
+      "name": "Deduplicate Discovered Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~email-verifier-smtp-mx-api/run-sync-get-dataset-items?clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails, enableSmtpCheck: true }) }}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "verify-emails",
+      "name": "Verify Emails via Live MX/SPF/DMARC/SMTP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json.verdict }}", "operation": "equals", "value2": "deliverable" }]
+        }
+      },
+      "id": "filter-deliverable",
+      "name": "Keep Deliverable Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1220, 320]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Extract Website Contacts & Tech", "type": "main", "index": 0 }]] },
+    "Extract Website Contacts & Tech": { "main": [[{ "node": "Deduplicate Discovered Emails", "type": "main", "index": 0 }]] },
+    "Deduplicate Discovered Emails": { "main": [[{ "node": "Verify Emails via Live MX/SPF/DMARC/SMTP", "type": "main", "index": 0 }]] },
+    "Verify Emails via Live MX/SPF/DMARC/SMTP": { "main": [[{ "node": "Keep Deliverable Only", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

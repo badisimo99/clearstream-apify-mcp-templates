@@ -1,0 +1,57 @@
+{
+  "name": "Clearstream — SEC EDGAR 10-K / 8-K & XBRL Filing Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Clearstream SEC EDGAR 10-K / 10-Q / 8-K & XBRL Alerts\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Set your watchlist in `tickersOrCiks` (`$0.60/1k` via official `data.sec.gov`).\n3. Formats filing summaries with latest XBRL Revenue, Net Income & EPS ready for Slack/Email/Sheets.",
+        "height": 200,
+        "width": 500
+      },
+      "id": "sticky-setup",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 50]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 4 }] } },
+      "id": "schedule",
+      "name": "Every 4 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~sec-edgar-filings-rag-api/run-sync-get-dataset-items?clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"tickersOrCiks\": [\"AAPL\", \"NVDA\", \"MSFT\"], \"formTypes\": [\"10-K\", \"10-Q\", \"8-K\"], \"maxFilingsPerCompany\": 5, \"includeXbrlFinancials\": true }",
+        "options": { "timeout": 120000 }
+      },
+      "id": "sec-fetch",
+      "name": "Fetch SEC EDGAR Filings & XBRL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { ticker: i.json.ticker, formType: i.json.formType, filingDate: i.json.filingDate, filingUrl: i.json.filingUrl, revenueUsd: i.json.xbrlFinancials?.revenueUsd ?? null, netIncomeUsd: i.json.xbrlFinancials?.netIncomeUsd ?? null } }));"
+      },
+      "id": "format-alert",
+      "name": "Format Financial Alert Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 320]
+    }
+  ],
+  "connections": {
+    "Every 4 Hours": { "main": [[{ "node": "Fetch SEC EDGAR Filings & XBRL", "type": "main", "index": 0 }]] },
+    "Fetch SEC EDGAR Filings & XBRL": { "main": [[{ "node": "Format Financial Alert Payload", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Clearstream — Real-Time Reddit Brand & Competitor Lead Monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Clearstream Reddit High-Velocity Lead Monitor\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Customize `subreddits` and `searchQueries` in **Fetch Reddit Posts & Comments** (`$0.40/1k`, no login/cookies).\n3. Filters automatically to high-velocity discussions (`scorePerHour >= 1`) ready for Slack/CRM routing.",
+        "height": 200,
+        "width": 500
+      },
+      "id": "sticky-setup",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 50]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 6 }] } },
+      "id": "schedule",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~reddit-posts-comments-search-api/run-sync-get-dataset-items?clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"subreddits\": [\"SaaS\", \"n8n\"], \"searchQueries\": [\"alternative to\", \"best scraper\"], \"maxPostsPerTarget\": 15, \"includeComments\": true }",
+        "options": { "timeout": 120000 }
+      },
+      "id": "reddit-fetch",
+      "name": "Fetch Reddit Posts & Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [{ "value1": "={{ $json.scorePerHour || 0 }}", "operation": "largerEqual", "value2": 1 }]
+        }
+      },
+      "id": "filter-velocity",
+      "name": "Filter High-Velocity Threads",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [780, 320]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": { "main": [[{ "node": "Fetch Reddit Posts & Comments", "type": "main", "index": 0 }]] },
+    "Fetch Reddit Posts & Comments": { "main": [[{ "node": "Filter High-Velocity Threads", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

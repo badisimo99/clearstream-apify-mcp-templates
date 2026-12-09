@@ -1,0 +1,59 @@
+{
+  "name": "Clearstream — Shopify Competitor Catalog, Price & App Stack Monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Clearstream Shopify Competitor Price, Discount & App Stack Tracker\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Add competitor store URLs in **Fetch Shopify Products & Apps Intel** (`$0.40/1k`, pure-HTTP).\n3. Filters discounted SKUs (`maxDiscountPercent > 0`) alongside detected Shopify theme, 45+ apps, and ad pixels.",
+        "height": 200,
+        "width": 520
+      },
+      "id": "sticky-setup",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 50]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] } },
+      "id": "schedule",
+      "name": "Daily",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/clearstream~shopify-store-products-intel-api/run-sync-get-dataset-items?clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"storeUrls\": [\"https://www.allbirds.com\", \"https://www.colourpop.com\"], \"maxProductsPerStore\": 50 }",
+        "options": { "timeout": 120000 }
+      },
+      "id": "shopify-fetch",
+      "name": "Fetch Shopify Products & Apps Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [{ "value1": "={{ $json.maxDiscountPercent || 0 }}", "operation": "larger", "value2": 0 }]
+        }
+      },
+      "id": "filter-discounts",
+      "name": "Filter Active Discounts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [780, 320]
+    }
+  ],
+  "connections": {
+    "Daily": { "main": [[{ "node": "Fetch Shopify Products & Apps Intel", "type": "main", "index": 0 }]] },
+    "Fetch Shopify Products & Apps Intel": { "main": [[{ "node": "Filter Active Discounts", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

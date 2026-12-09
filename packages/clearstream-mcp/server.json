@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.badisimo99/clearstream-mcp",
+  "title": "Clearstream Apify Data APIs (20 Pure-HTTP Tools)",
+  "description": "20 pure-HTTP Apify data APIs for AI agents: YouTube, LinkedIn, Reddit, Amazon, SEO, SEC & more.",
+  "repository": {
+    "url": "https://github.com/badisimo99/clearstream-apify-mcp-templates",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "clearstream-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token (free $5/mo tier at console.apify.com/settings/integrations).",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "CLEARSTREAM_ACTORS",
+          "description": "Optional comma-separated filter of tool names or actor slugs to expose.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

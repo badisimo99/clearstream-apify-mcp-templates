@@ -1,67 +1,65 @@
-# Clearstream Apify MCP & n8n Templates (`@clearstream`)
+# Clearstream Apify MCP & n8n Suite (`@clearstream` — 20 Pure-HTTP Data APIs)
 
 [![Apify Profile](https://img.shields.io/badge/Apify-%40clearstream-00C2FF?style=for-the-badge)](https://apify.com/clearstream)
-[![Architecture](https://img.shields.io/badge/Architecture-256MB%20Pure--HTTP-10B981?style=for-the-badge)](https://apify.com/clearstream)
-[![MCP Ready](https://img.shields.io/badge/MCP-Claude%20%7C%20Cursor%20%7C%20Windsurf-8B5CF6?style=for-the-badge)](#claude-desktop--cursor-mcp-setup)
-[![n8n Ready](https://img.shields.io/badge/n8n-4%20Plug--and--Play%20Workflows-EA4B71?style=for-the-badge)](#n8n-workflow-templates)
+[![Architecture](https://img.shields.io/badge/Architecture-256MB%20Pure--HTTP%20Standby-10B981?style=for-the-badge)](https://apify.com/clearstream)
+[![MCP Ready](https://img.shields.io/badge/MCP-20%20Native%20%2Fmcp%20Servers-8B5CF6?style=for-the-badge)](#30-second-mcp-setup)
+[![n8n Ready](https://img.shields.io/badge/n8n-Community%20Node%20%2B%208%20Workflows-EA4B71?style=for-the-badge)](#n8n-community-node--workflows)
 
-Drop-in **Model Context Protocol (MCP)** configs, **n8n automation workflows**, and **Python / Node.js / cURL** starters for the [`@clearstream`](https://apify.com/clearstream) suite of **10 ultra-fast, pure-HTTP (`256 MB` RAM), cookie-free, Pay-Per-Event Apify Actors**.
+Drop-in **Model Context Protocol (MCP)** server (`packages/clearstream-mcp`), **n8n Community Node** (`packages/n8n-nodes-clearstream`), **8 n8n workflow blueprints**, and **Python / Node.js / cURL** starters for the [`@clearstream`](https://apify.com/clearstream) suite of **20 ultra-fast, pure-HTTP (`256 MB` RAM), cookie-free, Standby-ready, Pay-Per-Event Apify Actors**.
 
 ---
 
-## Why `@clearstream` Pure-HTTP Actors?
+## Why `@clearstream` Pure-HTTP + Standby MCP Actors?
 
-| Feature | Typical Headless Browser Scrapers | `@clearstream` Pure-HTTP Actors |
+| Capability | Typical Headless Browser Scrapers | `@clearstream` Pure-HTTP + Standby MCP |
 | --- | --- | --- |
-| **Memory & Cold Start** | `2–4 GB` RAM (`15–45s` Chromium boot) | **`256 MB` RAM (`1–5s` execution)** |
-| **Account / Cookie Risk** | Requires session cookies or logins | **Zero login, zero cookies, zero API keys** |
-| **Pricing Model** | `$5–$10 / 1,000` + heavy compute fees | **`$0.60–$5.00 / 1,000` Pay-Per-Event** (up to 40% Bronze–Gold discounts) |
+| **Memory & Cold Start** | `2–4 GB` RAM (`15–45s` Chromium boot) | **`256 MB` RAM (`<1–5s`, zero cold-start in Standby)** |
+| **MCP Integration** | Requires external wrapper / slow batch polling | **Native Streamable-HTTP `/mcp` (`MCP_SERVER`) + `clearstream-mcp` stdio** |
+| **Account / Cookie Risk** | Requires session cookies or logins | **Zero login, zero cookies, zero upstream API keys** |
+| **Pricing** | `$2–$100 / 1,000` + heavy compute fees | **`$0.09–$1.90 / 1,000` Pay-Per-Event** (up to 40% volume discounts) |
 | **Failure Billing** | Charges compute even on empty/blocked runs | **`$0` charged on failed, blocked, or empty items** |
-| **AI / Agent Native** | Raw messy HTML | **Clean JSON, Markdown, SRT/VTT & overlapping RAG chunks** |
+| **AI / RAG Output** | Raw noisy HTML | **Clean JSON, LLM Markdown, SRT/VTT & overlapping RAG chunks** |
 
 ---
 
-## The 10-Actor `@clearstream` Suite
+## The Complete 20-Actor `@clearstream` Data API Suite
 
-### Live Now on Apify (`HTTP 200`, Ready to Run & MCP-Compatible)
-
-| # | Actor | Use Case | Starting Price (`/ 1k`) | 1-Click Live Examples |
+| # | Actor (`clearstream/...`) | Category | Starting Price (`/ 1k`) | Key Advantage |
 | --- | --- | --- | --- | --- |
-| **1** | [**YouTube Transcript, Chapters & RAG Chunks (MCP-Ready)**](https://apify.com/clearstream/youtube-transcript-chapters-mcp) | AI RAG pipelines, podcast/playlist summaries, SRT/VTT/Markdown | `$5.00 → $3.50` | [Playlist → RAG Chunks](https://apify.com/clearstream/youtube-transcript-chapters-mcp/examples/youtube-playlist-transcript-ai-rag-chunk-extractor) · [Video → Markdown & SRT](https://apify.com/clearstream/youtube-transcript-chapters-mcp/examples/youtube-video-to-markdown-srt-subtitles-converter) |
-| **2** | [**LinkedIn Jobs Real-Time API (No Login)**](https://apify.com/clearstream/linkedin-jobs-realtime-api) | Recruiting alerts, salary parsing, remote/hybrid job feeds | `$2.00 → $1.20` (`+$1` detail) | [Remote Software & AI Jobs](https://apify.com/clearstream/linkedin-jobs-realtime-api/examples/linkedin-remote-software-ai-engineer-jobs-scraper) · [Entry-Level & Data Science Jobs](https://apify.com/clearstream/linkedin-jobs-realtime-api/examples/linkedin-entry-level-data-science-jobs-scraper) |
-| **3** | [**Google Ads Transparency Center API**](https://apify.com/clearstream/google-ads-transparency-api) | Competitor Search, Display & YouTube ad spy by domain/region | `$1.00 → $0.60` | [Competitor Google & YouTube Ad Spy](https://apify.com/clearstream/google-ads-transparency-api/examples/competitor-google-ads-youtube-video-ad-spy) |
-| **4** | [**LinkedIn Company Profile Scraper API (No Login)**](https://apify.com/clearstream/linkedin-company-scraper-api) | B2B CRM enrichment: headcount, followers, industry, HQ, specialties | `$2.00 → $1.20` | [B2B Company Headcount & Enrichment](https://apify.com/clearstream/linkedin-company-scraper-api/examples/linkedin-b2b-company-enrichment-headcount-scraper) |
-| **5** | [**YouTube Channel & Keyword Search API**](https://apify.com/clearstream/youtube-channel-search-api) | Full channel catalogs, keyword monitoring, views & exact durations | `$1.00 → $0.60` | [Full Channel Video Catalog Scraper](https://apify.com/clearstream/youtube-channel-search-api/examples/youtube-channel-full-video-catalog-keyword-scraper) |
-
-### Wave 3 (Built & Verified — Public Store Release Dec 9, 2026)
-
-| # | Actor | Use Case | Starting Price (`/ 1k`) |
-| --- | --- | --- | --- |
-| **6** | [**YouTube Comments & Nested Replies API**](https://apify.com/clearstream/youtube-comments-replies-api) | Sentiment analysis, audience research & nested reply trees | `$0.60 → $0.36` |
-| **7** | [**Google Trends Real-Time API**](https://apify.com/clearstream/google-trends-realtime-api) | Time series, regional rankings, top/rising queries & daily RSS | `$2.00 → $1.20` |
-| **8** | [**Website Contact, Tech Stack & Markdown API**](https://apify.com/clearstream/website-contact-tech-markdown-api) | Emails, phones, socials, JSON-LD, 30+ tech fingerprints & LLM Markdown | `$1.50 → $0.90` |
-| **9** | [**Google News Real-Time & Real URL Decoder API**](https://apify.com/clearstream/google-news-realtime-api) | Date-sliced news past 100-item cap + decoded publisher URLs | `$1.00 → $0.60` (`+$1` decode) |
-| **10** | [**LinkedIn Ad Library Scraper API**](https://apify.com/clearstream/linkedin-ad-library-api) | B2B ad copy, EU impressions, targeting parameters, payer & landing URLs | `$1.20 → $0.72` (`+$1` detail) |
+| **1** | [`youtube-transcript-chapters-mcp`](https://apify.com/clearstream/youtube-transcript-chapters-mcp) | AI / RAG | `$1.90` | 4-tier self-healing waterfall, chapters, SRT/VTT, Markdown & RAG chunks |
+| **2** | [`linkedin-jobs-realtime-api`](https://apify.com/clearstream/linkedin-jobs-realtime-api) | Recruiting | `$0.50` | No login, salary parsing, remote/hybrid filters & full descriptions |
+| **3** | [`google-ads-transparency-api`](https://apify.com/clearstream/google-ads-transparency-api) | Ad Spy | `$0.60` | Search, Display & YouTube video ad creatives (`0` proxy, ~1.3s) |
+| **4** | [`linkedin-company-scraper-api`](https://apify.com/clearstream/linkedin-company-scraper-api) | B2B Enrich | `$0.90` | Cookie-free headcount, followers, HQ, industry, specialties (`4×` cheaper) |
+| **5** | [`youtube-channel-search-api`](https://apify.com/clearstream/youtube-channel-search-api) | Video Intel | `$0.50` | Full channel catalogs, keyword search, views & exact durations |
+| **6** | [`youtube-comments-replies-api`](https://apify.com/clearstream/youtube-comments-replies-api) | Sentiment | `$0.30` | Full nested reply trees, creator hearts, pinned & vote counts |
+| **7** | [`google-trends-realtime-api`](https://apify.com/clearstream/google-trends-realtime-api) | Market Intel | `$0.80` | Time series, geo rankings, rising queries & daily RSS (`7.5×` cheaper) |
+| **8** | [`website-contact-tech-markdown-api`](https://apify.com/clearstream/website-contact-tech-markdown-api) | B2B Leads | `$0.75` | Emails, phones, socials, 40+ tech signatures & clean LLM Markdown |
+| **9** | [`google-news-realtime-api`](https://apify.com/clearstream/google-news-realtime-api) | News Intel | `$0.60` | Date-sliced Google News + batchexecute canonical publisher URL decoder |
+| **10** | [`linkedin-ad-library-api`](https://apify.com/clearstream/linkedin-ad-library-api) | Ad Spy | `$0.75` | B2B ad copy, CTAs, EU impressions, payer & targeting parameters |
+| **11** | [`reddit-posts-comments-search-api`](https://apify.com/clearstream/reddit-posts-comments-search-api) | Social Intel | `$0.40` | Subreddits, keyword search, nested comments & engagement velocity |
+| **12** | [`youtube-shorts-viral-api`](https://apify.com/clearstream/youtube-shorts-viral-api) | Video Intel | `$0.50` | Channel `/shorts`, keyword search & `viewsPerHour` viral velocity |
+| **13** | [`amazon-reviews-products-api`](https://apify.com/clearstream/amazon-reviews-products-api) | E-Commerce | `$0.25` | 12 marketplaces, BSR, prices, variants & verified reviews (no login) |
+| **14** | [`email-verifier-smtp-mx-api`](https://apify.com/clearstream/email-verifier-smtp-mx-api) | Lead Ops | `$0.35` | RFC syntax, typo fix, disposable/role, live MX/SPF/DMARC & SMTP probe |
+| **15** | [`ats-tech-jobs-boards-api`](https://apify.com/clearstream/ats-tech-jobs-boards-api) | Recruiting | `$0.30` | Direct Greenhouse, Lever, Ashby & Remotive ATS openings + comp bands |
+| **16** | [`appstore-googleplay-reviews-api`](https://apify.com/clearstream/appstore-googleplay-reviews-api) | Mobile Intel | `$0.09` | Unified Apple App Store + Google Play ratings, reviews & NPS buckets |
+| **17** | [`seo-technical-audit-ai-api`](https://apify.com/clearstream/seo-technical-audit-ai-api) | SEO / GEO | `$0.80` | 50+ technical SEO signals, JSON-LD, AI-crawler `robots.txt` & `llms.txt` |
+| **18** | [`sitemap-llms-markdown-crawler-api`](https://apify.com/clearstream/sitemap-llms-markdown-crawler-api) | AI / RAG | `$0.50` | Sitemap-first 256 MB Firecrawl-killer: Markdown, RAG chunks & `llms.txt` |
+| **19** | [`sec-edgar-filings-rag-api`](https://apify.com/clearstream/sec-edgar-filings-rag-api) | Finance RAG | `$0.60` | Official SEC EDGAR 10-K/10-Q/8-K/Form 4/13F, XBRL financials & RAG |
+| **20** | [`shopify-store-products-intel-api`](https://apify.com/clearstream/shopify-store-products-intel-api) | E-Commerce | `$0.40` | Full Shopify catalogs, discounts, theme, 45+ installed apps & pixels |
 
 ---
 
-## Claude Desktop / Cursor MCP Setup
+## 30-Second MCP Setup
 
-Give **Claude Desktop**, **Cursor**, **Windsurf**, or any MCP client instant access to `@clearstream` data tools in 30 seconds via the official `@apify/actors-mcp-server`.
-
-Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) (or [`mcp/cursor_mcp.json`](./mcp/cursor_mcp.json)) and replace `YOUR_APIFY_API_TOKEN` with your free Apify API token from [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations):
+1. Grab a free Apify API token (`$5/mo` free usage) at [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations).
+2. Add [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) or [`mcp/cursor_mcp.json`](./mcp/cursor_mcp.json):
 
 ```json
 {
   "mcpServers": {
-    "clearstream-apify": {
+    "clearstream": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server",
-        "--actors",
-        "clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api"
-      ],
+      "args": ["-y", "clearstream-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
       }
@@ -70,70 +68,25 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) (or [`
 }
 ```
 
-> **Tip:** Full 10-Actor config (including Wave 3) is also included in [`mcp/all_10_actors_mcp_config.json`](./mcp/all_10_actors_mcp_config.json).
+Or connect any Actor directly over Apify Standby Streamable-HTTP MCP (`POST https://clearstream--<actor-name>.apify.actor/mcp`) or via [`mcp/all_20_actors_mcp_config.json`](./mcp/all_20_actors_mcp_config.json).
 
 ---
 
-## n8n Workflow Templates
+## n8n Community Node & Workflows
 
-Import any JSON file below into **n8n** (`Workflows → Import from File`), add your Apify token via **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_API_TOKEN`), and click **Execute**:
-
-| Workflow File | What It Automates |
-| --- | --- |
-| [`n8n/youtube_rag_workflow.json`](./n8n/youtube_rag_workflow.json) | Extract YouTube video/playlist transcripts, chapters, Markdown & overlapping RAG chunks |
-| [`n8n/linkedin_jobs_alerts_workflow.json`](./n8n/linkedin_jobs_alerts_workflow.json) | Poll fresh remote LinkedIn AI/Software jobs every 6 hours with parsed salaries (no cookies) |
-| [`n8n/competitor_ad_spy_workflow.json`](./n8n/competitor_ad_spy_workflow.json) | Weekly competitor ad creative tracking across Google Ads Transparency & LinkedIn Ad Library |
-| [`n8n/website_lead_enrichment_workflow.json`](./n8n/website_lead_enrichment_workflow.json) | Crawl target company domains for verified emails, phones, socials, tech stack & LLM Markdown |
-
----
-
-## Python, Node.js & cURL Quickstarts
-
-### cURL (Zero Dependencies)
-
-```bash
-curl -sS -X POST \
-  "https://api.apify.com/v2/acts/clearstream~youtube-transcript-chapters-mcp/run-sync-get-dataset-items" \
-  -H "Authorization: Bearer $APIFY_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "urls": ["https://www.youtube.com/watch?v=aircAruvnKk"],
-    "languages": ["en"],
-    "includeChapters": true,
-    "includeMarkdown": true,
-    "includeRagChunks": true
-  }'
-```
-
-### Python (`pip install apify-client`)
-
-See [`examples/quickstart.py`](./examples/quickstart.py):
-
-```python
-import os
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-
-run = client.actor("clearstream/linkedin-jobs-realtime-api").call(run_input={
-    "keywords": "AI Engineer",
-    "location": "United States",
-    "publishedAt": "r86400",
-    "workplaceType": ["remote"],
-    "maxResults": 25,
-    "includeJobDescription": True,
-})
-
-jobs = list(client.dataset(run["defaultDatasetId"]).iterate_items())
-print(f"Fetched {len(jobs)} real-time jobs")
-```
-
-### Node.js (`npm install apify-client`)
-
-See [`examples/quickstart.mjs`](./examples/quickstart.mjs).
+- **Community Node:** [`packages/n8n-nodes-clearstream`](./packages/n8n-nodes-clearstream) — wraps all 20 Actors with one `ClearstreamApifyApi` credential.
+- **8 Plug-and-Play Blueprints (`n8n/`):**
+  1. [`youtube_rag_workflow.json`](./n8n/youtube_rag_workflow.json) — YouTube Playlist → RAG Chunks
+  2. [`linkedin_jobs_alerts_workflow.json`](./n8n/linkedin_jobs_alerts_workflow.json) — Real-Time LinkedIn Jobs Alerts
+  3. [`competitor_ad_spy_workflow.json`](./n8n/competitor_ad_spy_workflow.json) — Google Ads + LinkedIn Ad Library Spy
+  4. [`website_lead_enrichment_workflow.json`](./n8n/website_lead_enrichment_workflow.json) — Domain Contacts & Tech Stack Enrichment
+  5. [`lead_enrichment_email_verify_workflow.json`](./n8n/lead_enrichment_email_verify_workflow.json) — Website Contacts → Live MX/SMTP Email Verifier
+  6. [`reddit_market_monitor_workflow.json`](./n8n/reddit_market_monitor_workflow.json) — 6-Hour Reddit Brand & Competitor Lead Monitor
+  7. [`sec_edgar_filing_alerts_workflow.json`](./n8n/sec_edgar_filing_alerts_workflow.json) — SEC EDGAR 10-K/8-K & XBRL Alerts
+  8. [`shopify_competitor_price_tracker_workflow.json`](./n8n/shopify_competitor_price_tracker_workflow.json) — Daily Shopify Catalog, Price & App Stack Tracker
 
 ---
 
 ## License
 
-Templates, MCP configurations, n8n workflows, and starter scripts in this repository are licensed under the [MIT License](./LICENSE).
+MIT — Templates, MCP server, and n8n node are open source. Hosted Actors live at https://apify.com/clearstream.
