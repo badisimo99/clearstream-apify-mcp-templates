@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.badisimo99/clearstream-mcp",
+  "title": "ClearStream Real-Time Web Data MCP",
+  "description": "Pure-HTTP web data MCP: YouTube transcripts, LinkedIn jobs/companies, Google Ads, Reddit & Amazon.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/clearstream",
+  "repository": {
+    "url": "https://github.com/badisimo99/clearstream-apify-mcp-templates",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format 'Bearer <apify-api-token>'",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://clearstream--youtube-transcript-chapters-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format 'Bearer <apify-api-token>'",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
