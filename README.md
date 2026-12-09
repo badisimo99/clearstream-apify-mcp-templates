@@ -18,9 +18,9 @@ Drop-in **Model Context Protocol (MCP)** server (`packages/clearstream-mcp`), **
 | Capability | Typical Headless Browser Scrapers | `@clearstream` Pure-HTTP + Standby MCP |
 | --- | --- | --- |
 | **Memory & Cold Start** | `2–4 GB` RAM (`15–45s` Chromium boot) | **`256 MB` RAM (`<1–5s`, zero cold-start in Standby)** |
-| **MCP Integration** | Requires external wrapper / slow batch polling | **Native Streamable-HTTP `/mcp` (`MCP_SERVER`) + `clearstream-mcp` stdio** |
+| **MCP Integration** | Requires external wrapper / slow batch polling | **Zero-install OAuth Streamable-HTTP (`mcp.apify.com`) + `github:badisimo99/clearstream-mcp` stdio** |
 | **Account / Cookie Risk** | Requires session cookies or logins | **Zero login, zero cookies, zero upstream API keys** |
-| **Pricing** | `$2–$100 / 1,000` + heavy compute fees | **`$0.09–$1.90 / 1,000` Pay-Per-Event** (up to 40% volume discounts) |
+| **Pricing** | `$2–$100 / 1,000` + heavy compute fees | **`$0.09–$4.90 / 1,000` Pay-Per-Event** (up to 40% volume discounts) |
 | **Failure Billing** | Charges compute even on empty/blocked runs | **`$0` charged on failed, blocked, or empty items** |
 | **AI / RAG Output** | Raw noisy HTML | **Clean JSON, LLM Markdown, SRT/VTT & overlapping RAG chunks** |
 
@@ -28,32 +28,44 @@ Drop-in **Model Context Protocol (MCP)** server (`packages/clearstream-mcp`), **
 
 ## The Complete 20-Actor `@clearstream` Data API Suite
 
-| # | Actor (`clearstream/...`) | Category | Starting Price (`/ 1k`) | Key Advantage |
-| --- | --- | --- | --- | --- |
-| **1** | [`youtube-transcript-chapters-mcp`](https://apify.com/clearstream/youtube-transcript-chapters-mcp) | AI / RAG | `$1.90` | 4-tier self-healing waterfall, chapters, SRT/VTT, Markdown & RAG chunks |
-| **2** | [`linkedin-jobs-realtime-api`](https://apify.com/clearstream/linkedin-jobs-realtime-api) | Recruiting | `$0.50` | No login, salary parsing, remote/hybrid filters & full descriptions |
-| **3** | [`google-ads-transparency-api`](https://apify.com/clearstream/google-ads-transparency-api) | Ad Spy | `$0.60` | Search, Display & YouTube video ad creatives (`0` proxy, ~1.3s) |
-| **4** | [`linkedin-company-scraper-api`](https://apify.com/clearstream/linkedin-company-scraper-api) | B2B Enrich | `$0.90` | Cookie-free headcount, followers, HQ, industry, specialties (`4×` cheaper) |
-| **5** | [`youtube-channel-search-api`](https://apify.com/clearstream/youtube-channel-search-api) | Video Intel | `$0.50` | Full channel catalogs, keyword search, views & exact durations |
-| **6** | [`youtube-comments-replies-api`](https://apify.com/clearstream/youtube-comments-replies-api) | Sentiment | `$0.30` | Full nested reply trees, creator hearts, pinned & vote counts |
-| **7** | [`google-trends-realtime-api`](https://apify.com/clearstream/google-trends-realtime-api) | Market Intel | `$0.80` | Time series, geo rankings, rising queries & daily RSS (`7.5×` cheaper) |
-| **8** | [`website-contact-tech-markdown-api`](https://apify.com/clearstream/website-contact-tech-markdown-api) | B2B Leads | `$0.75` | Emails, phones, socials, 40+ tech signatures & clean LLM Markdown |
-| **9** | [`google-news-realtime-api`](https://apify.com/clearstream/google-news-realtime-api) | News Intel | `$0.60` | Date-sliced Google News + batchexecute canonical publisher URL decoder |
-| **10** | [`linkedin-ad-library-api`](https://apify.com/clearstream/linkedin-ad-library-api) | Ad Spy | `$0.75` | B2B ad copy, CTAs, EU impressions, payer & targeting parameters |
-| **11** | [`reddit-posts-comments-search-api`](https://apify.com/clearstream/reddit-posts-comments-search-api) | Social Intel | `$0.40` | Subreddits, keyword search, nested comments & engagement velocity |
-| **12** | [`youtube-shorts-viral-api`](https://apify.com/clearstream/youtube-shorts-viral-api) | Video Intel | `$0.50` | Channel `/shorts`, keyword search & `viewsPerHour` viral velocity |
-| **13** | [`amazon-reviews-products-api`](https://apify.com/clearstream/amazon-reviews-products-api) | E-Commerce | `$0.25` | 12 marketplaces, BSR, prices, variants & verified reviews (no login) |
-| **14** | [`email-verifier-smtp-mx-api`](https://apify.com/clearstream/email-verifier-smtp-mx-api) | Lead Ops | `$0.35` | RFC syntax, typo fix, disposable/role, live MX/SPF/DMARC & SMTP probe |
-| **15** | [`ats-tech-jobs-boards-api`](https://apify.com/clearstream/ats-tech-jobs-boards-api) | Recruiting | `$0.30` | Direct Greenhouse, Lever, Ashby & Remotive ATS openings + comp bands |
-| **16** | [`appstore-googleplay-reviews-api`](https://apify.com/clearstream/appstore-googleplay-reviews-api) | Mobile Intel | `$0.09` | Unified Apple App Store + Google Play ratings, reviews & NPS buckets |
-| **17** | [`seo-technical-audit-ai-api`](https://apify.com/clearstream/seo-technical-audit-ai-api) | SEO / GEO | `$0.80` | 50+ technical SEO signals, JSON-LD, AI-crawler `robots.txt` & `llms.txt` |
-| **18** | [`sitemap-llms-markdown-crawler-api`](https://apify.com/clearstream/sitemap-llms-markdown-crawler-api) | AI / RAG | `$0.50` | Sitemap-first 256 MB Firecrawl-killer: Markdown, RAG chunks & `llms.txt` |
-| **19** | [`sec-edgar-filings-rag-api`](https://apify.com/clearstream/sec-edgar-filings-rag-api) | Finance RAG | `$0.60` | Official SEC EDGAR 10-K/10-Q/8-K/Form 4/13F, XBRL financials & RAG |
-| **20** | [`shopify-store-products-intel-api`](https://apify.com/clearstream/shopify-store-products-intel-api) | E-Commerce | `$0.40` | Full Shopify catalogs, discounts, theme, 45+ installed apps & pixels |
+All prices below are verified live Apify Store **FREE-tier** Pay-Per-Event rates (`/ 1k` items). Five Actors are **Live Now** on the public Apify Store; the remaining 15 are **Rolling Out Dec 9–11**.
+
+| # | Actor (`clearstream/...`) | Status | Category | Live Price (`/ 1k`) | Key Advantage |
+| --- | --- | --- | --- | ---: | --- |
+| **1** | [`youtube-transcript-chapters-mcp`](https://apify.com/clearstream/youtube-transcript-chapters-mcp) | **Live Now** | AI / RAG | `$2.49` | 4-tier self-healing waterfall, chapters, SRT/VTT, Markdown & RAG chunks |
+| **2** | [`linkedin-jobs-realtime-api`](https://apify.com/clearstream/linkedin-jobs-realtime-api) | **Live Now** | Recruiting | `$1.20` (`+$0.50` detail) | No login, normalized USD salaries, 65+ skills & full descriptions |
+| **3** | [`google-ads-transparency-api`](https://apify.com/clearstream/google-ads-transparency-api) | **Live Now** | Ad Spy | `$2.25` | Search, Display & YouTube video ad creatives (`0` proxy, ~0.8s) |
+| **4** | [`linkedin-company-scraper-api`](https://apify.com/clearstream/linkedin-company-scraper-api) | **Live Now** | B2B Enrich | `$2.90` | 3-in-1: LinkedIn profile + live website emails, 40+ tech & A+..D lead score (`28%` cheaper) |
+| **5** | [`youtube-channel-search-api`](https://apify.com/clearstream/youtube-channel-search-api) | **Live Now** | Video Intel | `$0.99` | Full channel catalogs, keyword search, views & exact durations |
+| **6** | [`youtube-comments-replies-api`](https://apify.com/clearstream/youtube-comments-replies-api) | Rolling Out Dec 9–11 | Sentiment | `$1.49` | Full nested reply trees, creator hearts, pinned & vote counts |
+| **7** | [`google-trends-realtime-api`](https://apify.com/clearstream/google-trends-realtime-api) | Rolling Out Dec 9–11 | Market Intel | `$4.50` | Time series, geo rankings, rising queries & Breakout Momentum Score (`25%` cheaper) |
+| **8** | [`website-contact-tech-markdown-api`](https://apify.com/clearstream/website-contact-tech-markdown-api) | Rolling Out Dec 9–11 | B2B Leads | `$2.50` | Emails, phones, socials, 40+ tech signatures & clean LLM Markdown |
+| **9** | [`google-news-realtime-api`](https://apify.com/clearstream/google-news-realtime-api) | Rolling Out Dec 9–11 | News Intel | `$2.50` (`+$1.00` decode) | Date-sliced Google News + batchexecute canonical publisher URL decoder |
+| **10** | [`linkedin-ad-library-api`](https://apify.com/clearstream/linkedin-ad-library-api) | Rolling Out Dec 9–11 | Ad Spy | `$2.20` (`+$0.80` detail) | B2B ad copy, CTAs, EU impressions, spend bands & targeting parameters |
+| **11** | [`reddit-posts-comments-search-api`](https://apify.com/clearstream/reddit-posts-comments-search-api) | Rolling Out Dec 9–11 | Social Intel | `$1.39` | Subreddits, keyword search, nested comments & engagement velocity |
+| **12** | [`youtube-shorts-viral-api`](https://apify.com/clearstream/youtube-shorts-viral-api) | Rolling Out Dec 9–11 | Video Intel | `$2.90` | Channel `/shorts`, keyword search & `viewsPerHour` viral velocity |
+| **13** | [`amazon-reviews-products-api`](https://apify.com/clearstream/amazon-reviews-products-api) | Rolling Out Dec 9–11 | E-Commerce | `$3.90` | 12 marketplaces, BSR, prices, variants & verified reviews (no login) |
+| **14** | [`email-verifier-smtp-mx-api`](https://apify.com/clearstream/email-verifier-smtp-mx-api) | Rolling Out Dec 9–11 | Lead Ops | `$0.69` | RFC syntax, typo fix, disposable/role, live MX/SPF/DMARC & optional SMTP probe (`enableSmtpCheck: false` default) |
+| **15** | [`ats-tech-jobs-boards-api`](https://apify.com/clearstream/ats-tech-jobs-boards-api) | Rolling Out Dec 9–11 | Recruiting | `$3.50` | 6-in-1 ATS jobs: Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Remotive + comp bands |
+| **16** | [`appstore-googleplay-reviews-api`](https://apify.com/clearstream/appstore-googleplay-reviews-api) | Rolling Out Dec 9–11 | Mobile Intel | `$0.09` | Unified Apple App Store + Google Play ratings, reviews & NPS buckets |
+| **17** | [`seo-technical-audit-ai-api`](https://apify.com/clearstream/seo-technical-audit-ai-api) | Rolling Out Dec 9–11 | SEO / GEO | `$4.90` | 50+ technical SEO signals, JSON-LD, AI-crawler `robots.txt` & `llms.txt` |
+| **18** | [`sitemap-llms-markdown-crawler-api`](https://apify.com/clearstream/sitemap-llms-markdown-crawler-api) | Rolling Out Dec 9–11 | AI / RAG | `$2.90` | Sitemap-first 256 MB Firecrawl-killer: Markdown, RAG chunks & `llms.txt` |
+| **19** | [`sec-edgar-filings-rag-api`](https://apify.com/clearstream/sec-edgar-filings-rag-api) | Rolling Out Dec 9–11 | Finance RAG | `$2.25` | Official SEC EDGAR 10-K/10-Q/8-K/Form 4/13F, XBRL financials & RAG |
+| **20** | [`shopify-store-products-intel-api`](https://apify.com/clearstream/shopify-store-products-intel-api) | Rolling Out Dec 9–11 | E-Commerce | `$0.79` | Full Shopify catalogs, discounts, theme, 45+ installed apps & pixels |
 
 ---
 
 ## 30-Second MCP Setup
+
+### Option 1 — Zero-Install Native OAuth Streamable-HTTP MCP (Recommended)
+
+Connect directly from Claude, Cursor, Windsurf, or any Streamable-HTTP MCP client with OAuth (no local Node.js setup required) for all 5 currently live public Store Actors:
+
+```text
+https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api
+```
+
+### Option 2 — Local Stdio MCP via `npx` (GitHub)
 
 1. Grab a free Apify API token (`$5/mo` free usage) at [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations).
 2. Add [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) or [`mcp/cursor_mcp.json`](./mcp/cursor_mcp.json):
@@ -63,7 +75,7 @@ Drop-in **Model Context Protocol (MCP)** server (`packages/clearstream-mcp`), **
   "mcpServers": {
     "clearstream": {
       "command": "npx",
-      "args": ["-y", "clearstream-mcp"],
+      "args": ["-y", "github:badisimo99/clearstream-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
       }
@@ -78,13 +90,13 @@ Or connect any Actor directly over Apify Standby Streamable-HTTP MCP (`POST http
 
 ## n8n Community Node & Workflows
 
-- **Community Node:** [`packages/n8n-nodes-clearstream`](./packages/n8n-nodes-clearstream) — wraps all 20 Actors with one `ClearstreamApifyApi` credential.
-- **8 Plug-and-Play Blueprints (`n8n/`):**
+- **Community Node (Local GitHub Install):** [`packages/n8n-nodes-clearstream`](./packages/n8n-nodes-clearstream) — wraps all 20 Actors with one `ClearstreamApifyApi` credential (install locally via GitHub clone + `npm link`; see package README).
+- **8 Plug-and-Play Blueprints (`n8n/`, zero custom node install required):**
   1. [`youtube_rag_workflow.json`](./n8n/youtube_rag_workflow.json) — YouTube Playlist → RAG Chunks
   2. [`linkedin_jobs_alerts_workflow.json`](./n8n/linkedin_jobs_alerts_workflow.json) — Real-Time LinkedIn Jobs Alerts
   3. [`competitor_ad_spy_workflow.json`](./n8n/competitor_ad_spy_workflow.json) — Google Ads + LinkedIn Ad Library Spy
   4. [`website_lead_enrichment_workflow.json`](./n8n/website_lead_enrichment_workflow.json) — Domain Contacts & Tech Stack Enrichment
-  5. [`lead_enrichment_email_verify_workflow.json`](./n8n/lead_enrichment_email_verify_workflow.json) — Website Contacts → Live MX/SMTP Email Verifier
+  5. [`lead_enrichment_email_verify_workflow.json`](./n8n/lead_enrichment_email_verify_workflow.json) — Website Contacts → Live MX/SPF/DMARC Email Verifier (`enableSmtpCheck: false` cloud-safe default)
   6. [`reddit_market_monitor_workflow.json`](./n8n/reddit_market_monitor_workflow.json) — 6-Hour Reddit Brand & Competitor Lead Monitor
   7. [`sec_edgar_filing_alerts_workflow.json`](./n8n/sec_edgar_filing_alerts_workflow.json) — SEC EDGAR 10-K/8-K & XBRL Alerts
   8. [`shopify_competitor_price_tracker_workflow.json`](./n8n/shopify_competitor_price_tracker_workflow.json) — Daily Shopify Catalog, Price & App Stack Tracker

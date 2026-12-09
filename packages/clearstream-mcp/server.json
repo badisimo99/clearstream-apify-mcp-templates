@@ -1,35 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.badisimo99/clearstream-mcp",
-  "title": "Clearstream Apify Data APIs (20 Pure-HTTP Tools)",
-  "description": "20 pure-HTTP Apify data APIs for AI agents: YouTube, LinkedIn, Reddit, Amazon, SEO, SEC & more.",
+  "title": "ClearStream Real-Time Web Data MCP",
+  "description": "20 pure-HTTP 256MB web data & MCP APIs ($0.09-$4.90/1k, 100x faster): YouTube, LinkedIn, Ads & more.",
+  "version": "1.0.2",
+  "websiteUrl": "https://apify.com/clearstream",
   "repository": {
-    "url": "https://github.com/badisimo99/clearstream-apify-mcp-templates",
+    "url": "https://github.com/badisimo99/clearstream-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
-  "packages": [
+  "remotes": [
     {
-      "registryType": "npm",
-      "identifier": "clearstream-mcp",
-      "version": "1.0.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "APIFY_TOKEN",
-          "description": "Apify API token (free $5/mo tier at console.apify.com/settings/integrations).",
-          "isRequired": true,
-          "isSecret": true
-        },
-        {
-          "name": "CLEARSTREAM_ACTORS",
-          "description": "Optional comma-separated filter of tool names or actor slugs to expose.",
-          "isRequired": false,
-          "isSecret": false
-        }
-      ]
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api"
     }
   ]
 }

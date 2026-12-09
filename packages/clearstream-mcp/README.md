@@ -1,18 +1,42 @@
-# `clearstream-mcp`
+# clearstream-mcp
 
-Universal Model Context Protocol (MCP) server exposing all **20 `@clearstream` pure-HTTP (`256 MB` RAM, zero-login, Standby-ready) Apify Data APIs** to **Claude Desktop, Cursor, Windsurf, Cline, Antigravity, and any MCP client**.
+Zero-dependency Node.js **Model Context Protocol (MCP)** server (`stdio` JSON-RPC 2.0, `2025-03-26` / `2024-11-05`) exposing **20 real-time pure-HTTP web extraction, research, and verification tools** (`$0.09–$4.90 / 1k`, `$0` billed on failed/empty items) backed by the Apify REST API.
 
-## 30-Second Setup
+[![Glama MCP Server Score](https://glama.ai/mcp/servers/badisimo99/clearstream-mcp/badges/score.svg)](https://glama.ai/mcp/servers/badisimo99/clearstream-mcp)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.badisimo99%2Fclearstream--mcp-111827)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.badisimo99/clearstream-mcp)
 
-1. Get a free Apify API token (`$5/mo` free usage included) at [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations).
-2. Add to your Claude Desktop (`claude_desktop_config.json`) or Cursor (`.cursor/mcp.json`):
+<a href="https://glama.ai/mcp/servers/badisimo99/clearstream-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/badisimo99/clearstream-mcp/badges/card.svg" alt="clearstream-mcp MCP server" />
+</a>
+
+## Try Online on Glama
+
+Visit the [clearstream-mcp Glama MCP server listing](https://glama.ai/mcp/servers/badisimo99/clearstream-mcp) before installing to:
+
+- browse all 20 server tools and check its live quality score
+- test the server online directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+## Quickstart (Zero Install)
+
+### Option 1 — Native OAuth Streamable-HTTP MCP (Recommended, Zero Local Setup)
+
+Connect directly from Claude, Cursor, Windsurf, or any Streamable-HTTP MCP client using the Apify OAuth endpoint for all 5 currently live public Store Actors:
+
+```text
+https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api
+```
+
+### Option 2 — Claude Desktop / Cursor Stdio via `npx` (GitHub)
+
+Requires Node.js `>= 20` and a free Apify API token (`$5/mo` free usage at [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations)):
 
 ```json
 {
   "mcpServers": {
     "clearstream": {
       "command": "npx",
-      "args": ["-y", "clearstream-mcp"],
+      "args": ["-y", "github:badisimo99/clearstream-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
@@ -21,11 +45,61 @@ Universal Model Context Protocol (MCP) server exposing all **20 `@clearstream` p
 }
 ```
 
-## Included 20 Pure-HTTP Data APIs (`$0.09–$1.90 / 1k`, `$0` on Failed/Empty)
+You can optionally limit exposed tools via `CLEARSTREAM_ACTORS` (comma-separated tool names or actor slugs, e.g. `"youtube_transcript_rag,linkedin_jobs_search"`).
 
-- **AI & RAG:** YouTube Transcripts + Chapters + RAG (`$1.90/1k`), Website Sitemap & LLM Markdown Crawler (`$0.50/1k`), SEC EDGAR 10-K/10-Q/XBRL RAG (`$0.60/1k`)
-- **B2B Lead Gen & Recruiting:** LinkedIn Jobs (`$0.50/1k`), LinkedIn Company Profiles (`$0.90/1k`), Greenhouse/Lever/Ashby ATS Jobs (`$0.30/1k`), Website Contact/Tech/Markdown (`$0.75/1k`), Email MX/SPF/DMARC/SMTP Verifier (`$0.35/1k`)
-- **Social, Video & Reviews:** Reddit Posts & Comments (`$0.40/1k`), YouTube Shorts Viral Velocity (`$0.50/1k`), YouTube Channel/Search (`$0.50/1k`), YouTube Comments & Replies (`$0.30/1k`), Apple App Store & Google Play Reviews (`$0.09/1k`)
-- **Ad Spy, SEO & E-Commerce:** Google Ads Transparency (`$0.60/1k`), LinkedIn Ad Library EU (`$0.75/1k`), Google Trends (`$0.80/1k`), Google News + Real URL Decoder (`$0.60/1k`), Technical SEO & AI-Search Audit (`$0.80/1k`), Amazon Products & Reviews (`$0.25/1k`), Shopify Store Products & Apps Intel (`$0.40/1k`)
+## Available MCP Tools (20)
+
+All prices are verified live Apify Store **FREE-tier** Pay-Per-Event rates (`/ 1k` items, `$0` on failed/empty items). Five Actors are **Live Now** on the public Apify Store; the remaining 15 are **Rolling Out Dec 9–11**.
+
+| Tool Name | Apify Actor (`clearstream/...`) | Status | Live Price (`/ 1k`) | Description |
+| --- | --- | --- | ---: | --- |
+| `youtube_transcript_rag` | [`youtube-transcript-chapters-mcp`](https://apify.com/clearstream/youtube-transcript-chapters-mcp) | **Live Now** | `$2.49` | Extract YouTube video/playlist/channel transcripts, chapters, SRT/VTT & RAG chunks |
+| `linkedin_jobs_search` | [`linkedin-jobs-realtime-api`](https://apify.com/clearstream/linkedin-jobs-realtime-api) | **Live Now** | `$1.20` (`+$0.50` detail) | Search real-time LinkedIn jobs with normalized USD salaries, 65+ skills & remote filters (no login) |
+| `google_ads_transparency` | [`google-ads-transparency-api`](https://apify.com/clearstream/google-ads-transparency-api) | **Live Now** | `$2.25` | Extract active Google Search, Display & YouTube ads from Ads Transparency Center |
+| `linkedin_company_enrich` | [`linkedin-company-scraper-api`](https://apify.com/clearstream/linkedin-company-scraper-api) | **Live Now** | `$2.90` | 3-in-1 LinkedIn company profile + live website emails, 40+ tech stack & A+..D lead score (no login) |
+| `youtube_channel_search` | [`youtube-channel-search-api`](https://apify.com/clearstream/youtube-channel-search-api) | **Live Now** | `$0.99` | Extract YouTube channel catalogs, keyword search & 10× viral outlier scores |
+| `youtube_comments_replies` | [`youtube-comments-replies-api`](https://apify.com/clearstream/youtube-comments-replies-api) | Rolling Out Dec 9–11 | `$1.49` | Extract YouTube comments, nested reply threads & AI sentiment/feature requests |
+| `google_trends_realtime` | [`google-trends-realtime-api`](https://apify.com/clearstream/google-trends-realtime-api) | Rolling Out Dec 9–11 | `$4.50` | Fetch Google Trends interest over time, Breakout Momentum Score, geo maps & rising queries |
+| `website_contacts_tech_markdown` | [`website-contact-tech-markdown-api`](https://apify.com/clearstream/website-contact-tech-markdown-api) | Rolling Out Dec 9–11 | `$2.50` | Extract website emails, phones, socials, 40+ tech stack, A+..D lead score & LLM Markdown |
+| `google_news_realtime` | [`google-news-realtime-api`](https://apify.com/clearstream/google-news-realtime-api) | Rolling Out Dec 9–11 | `$2.50` (`+$1.00` decode) | Search Google News with crisis/event classification and canonical publisher URL decoding |
+| `linkedin_ad_library` | [`linkedin-ad-library-api`](https://apify.com/clearstream/linkedin-ad-library-api) | Rolling Out Dec 9–11 | `$2.20` (`+$0.80` detail) | Extract LinkedIn Ad Library creatives, EU transparency impressions & B2B spend bands |
+| `reddit_posts_comments_search` | [`reddit-posts-comments-search-api`](https://apify.com/clearstream/reddit-posts-comments-search-api) | Rolling Out Dec 9–11 | `$1.39` | Extract Reddit posts, nested comments, pain points & buyer-intent signals (no login) |
+| `youtube_shorts_viral` | [`youtube-shorts-viral-api`](https://apify.com/clearstream/youtube-shorts-viral-api) | Rolling Out Dec 9–11 | `$2.90` | Extract YouTube Shorts metadata, 10× viral outlier ratio & views/hour velocity |
+| `amazon_products_reviews` | [`amazon-reviews-products-api`](https://apify.com/clearstream/amazon-reviews-products-api) | Rolling Out Dec 9–11 | `$3.90` | Extract Amazon products, search, Best Sellers, deals & verified reviews (12 markets) |
+| `email_verifier_smtp_mx` | [`email-verifier-smtp-mx-api`](https://apify.com/clearstream/email-verifier-smtp-mx-api) | Rolling Out Dec 9–11 | `$0.69` | Verify emails with DNS MX/SPF/DMARC, enterprise gateway detection & optional SMTP probe (`enableSmtpCheck: false` default) |
+| `ats_tech_jobs_boards` | [`ats-tech-jobs-boards-api`](https://apify.com/clearstream/ats-tech-jobs-boards-api) | Rolling Out Dec 9–11 | `$3.50` | 6-in-1 ATS jobs API: Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Remotive |
+| `appstore_googleplay_reviews` | [`appstore-googleplay-reviews-api`](https://apify.com/clearstream/appstore-googleplay-reviews-api) | Rolling Out Dec 9–11 | `$0.09` | Extract iOS App Store & Google Play reviews, crash/churn signals & app metadata |
+| `seo_technical_ai_audit` | [`seo-technical-audit-ai-api`](https://apify.com/clearstream/seo-technical-audit-ai-api) | Rolling Out Dec 9–11 | `$4.90` | Audit 67+ technical SEO, JSON-LD, 6 AI-bot `robots.txt` & `llms.txt` signals |
+| `sitemap_llm_markdown_crawler` | [`sitemap-llms-markdown-crawler-api`](https://apify.com/clearstream/sitemap-llms-markdown-crawler-api) | Rolling Out Dec 9–11 | `$2.90` | Crawl sitemaps & sites into clean LLM Markdown, auto `llms.txt` & RAG chunks |
+| `sec_edgar_filings_rag` | [`sec-edgar-filings-rag-api`](https://apify.com/clearstream/sec-edgar-filings-rag-api) | Rolling Out Dec 9–11 | `$2.25` | Fetch SEC EDGAR 10-K/10-Q/8-K/Form 4 XML insider trades, XBRL financial ratios & RAG |
+| `shopify_store_products_intel` | [`shopify-store-products-intel-api`](https://apify.com/clearstream/shopify-store-products-intel-api) | Rolling Out Dec 9–11 | `$0.79` | Extract Shopify catalogs, best-seller ranks, discounts, 45+ apps, pixels & store lead intel |
+
+## Architecture & Source Implementation
+
+This repository contains the complete standalone Node.js MCP server implementation with zero third-party runtime dependencies:
+
+- [`bin/clearstream-mcp.mjs`](./bin/clearstream-mcp.mjs) — Executable CLI stdio transport entrypoint.
+- [`src/server.mjs`](./src/server.mjs) — Full MCP JSON-RPC 2.0 stdio server implementing `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call` with 256 KB `structuredContent` cap, timeouts, and structured error handling.
+- [`src/catalog.mjs`](./src/catalog.mjs) — Complete JSON Schema tool definitions, live prices, and parameter schemas for all 20 tools.
+- [`server.json`](./server.json) — Official MCP Registry (`2025-12-11`) metadata manifest pointing to the native OAuth Streamable-HTTP remote endpoint.
+- [`test/server.test.mjs`](./test/server.test.mjs) & [`test/schemaParity.test.mjs`](./test/schemaParity.test.mjs) — Automated unit and parity test suite using Node's built-in test runner.
+
+## Running Locally from Source
+
+Requires Node.js `>= 20` and an `APIFY_TOKEN` environment variable.
+
+```bash
+git clone https://github.com/badisimo99/clearstream-mcp.git
+cd clearstream-mcp
+npm test
+APIFY_TOKEN="your_apify_token" node bin/clearstream-mcp.mjs
+```
+
+### Running via Docker
+
+```bash
+docker build -t clearstream-mcp .
+docker run -i --rm -e APIFY_TOKEN="your_apify_token" clearstream-mcp
+```
 
 Storefront: https://apify.com/clearstream

@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Clearstream SEC EDGAR 10-K / 10-Q / 8-K & XBRL Alerts\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Set your watchlist in `tickersOrCiks` (`$0.60/1k` via official `data.sec.gov`).\n3. Formats filing summaries with latest XBRL Revenue, Net Income & EPS ready for Slack/Email/Sheets.",
+        "content": "## Clearstream SEC EDGAR 10-K / 10-Q / 8-K & XBRL Alerts\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Set your watchlist in `tickersOrCiks` (`$2.25/1k` via official `data.sec.gov`).\n3. Formats filing summaries with latest XBRL Revenue, Net Income & EPS ready for Slack/Email/Sheets.",
         "height": 200,
         "width": 500
       },
@@ -40,7 +40,7 @@
     },
     {
       "parameters": {
-        "jsCode": "return $input.all().map(i => ({ json: { ticker: i.json.ticker, formType: i.json.formType, filingDate: i.json.filingDate, filingUrl: i.json.filingUrl, revenueUsd: i.json.xbrlFinancials?.revenueUsd ?? null, netIncomeUsd: i.json.xbrlFinancials?.netIncomeUsd ?? null } }));"
+        "jsCode": "return $input.all().map(i => ({ json: { ticker: i.json.ticker, form: i.json.form, filingDate: i.json.filingDate, documentUrl: i.json.documentUrl || i.json.filingIndexUrl, revenueUsd: i.json.xbrlFinancials?.revenueUsd ?? null, netIncomeUsd: i.json.xbrlFinancials?.netIncomeUsd ?? null } }));"
       },
       "id": "format-alert",
       "name": "Format Financial Alert Payload",

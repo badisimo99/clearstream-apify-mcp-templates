@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Clearstream Reddit High-Velocity Lead Monitor\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Customize `subreddits` and `searchQueries` in **Fetch Reddit Posts & Comments** (`$0.40/1k`, no login/cookies).\n3. Filters automatically to high-velocity discussions (`scorePerHour >= 1`) ready for Slack/CRM routing.",
+        "content": "## Clearstream Reddit High-Velocity Lead Monitor\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Customize `subreddits` and `searchQueries` in **Fetch Reddit Posts & Comments** (`$1.39/1k`, no login/cookies).\n3. Filters automatically to high-velocity discussions (`scorePerHour >= 1`) ready for Slack/CRM routing.",
         "height": 200,
         "width": 500
       },

@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Clearstream Shopify Competitor Price, Discount & App Stack Tracker\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Add competitor store URLs in **Fetch Shopify Products & Apps Intel** (`$0.40/1k`, pure-HTTP).\n3. Filters discounted SKUs (`maxDiscountPercent > 0`) alongside detected Shopify theme, 45+ apps, and ad pixels.",
+        "content": "## Clearstream Shopify Competitor Price, Discount & App Stack Tracker\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Add competitor store URLs in **Fetch Shopify Products & Apps Intel** (`$0.79/1k`, pure-HTTP).\n3. Filters discounted SKUs (`maxDiscountPercent > 0`) alongside detected Shopify theme, 45+ apps, and ad pixels.",
         "height": 200,
         "width": 520
       },

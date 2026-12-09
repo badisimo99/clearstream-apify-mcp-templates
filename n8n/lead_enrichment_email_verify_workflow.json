@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Clearstream B2B Lead Enrichment + Live MX/SMTP Email Verification\n\n1. Add an **HTTP Header Auth** credential with Name `Authorization` and Value `Bearer YOUR_APIFY_TOKEN` (free `$5/mo` at console.apify.com/settings/integrations).\n2. Edit the target domain list in **Extract Website Contacts & Tech**.\n3. Runs both pure-HTTP Actors (`$0.75/1k` + `$0.35/1k`, `$0` on empty/failed items) and filters to `deliverable` contacts only.",
+        "content": "## Clearstream B2B Lead Enrichment + Live MX/SPF/DMARC Email Verification\n\n1. Add an **HTTP Header Auth** credential with Name `Authorization` and Value `Bearer YOUR_APIFY_TOKEN` (free `$5/mo` at console.apify.com/settings/integrations).\n2. Edit the target domain list in **Extract Website Contacts & Tech**.\n3. Runs both pure-HTTP Actors (`$2.50/1k` + `$0.69/1k`, `$0` on empty/failed items; `enableSmtpCheck: false` for cloud reliability) and filters to `deliverable` contacts only.",
         "height": 220,
         "width": 520
       },
@@ -56,7 +56,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ emails: $json.emails, enableSmtpCheck: true }) }}",
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails, enableSmtpCheck: false }) }}",
         "options": { "timeout": 120000 }
       },
       "id": "verify-emails",

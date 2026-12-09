@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-clearstream",
-  "version": "1.0.0",
-  "description": "Official n8n Community Node for the 20 Clearstream pure-HTTP (256 MB, cookie-free, Standby-ready) Apify Data APIs.",
+  "version": "1.0.2",
+  "description": "Official n8n Community Node for the 20 Clearstream pure-HTTP (256 MB, cookie-free, Standby-ready, $0.09-$4.90/1k) Apify Data APIs.",
   "keywords": [
     "n8n-community-node-package",
     "apify",
@@ -24,6 +24,10 @@
     "url": "https://github.com/badisimo99/clearstream-apify-mcp-templates.git"
   },
   "main": "dist/index.js",
+  "scripts": {
+    "build": "node -e \"const m = require('./dist/index.js'); new m.ClearstreamApifyApi(); new m.ClearstreamData(); console.log('n8n-nodes-clearstream dist verified');\"",
+    "test": "node ./test/node.test.cjs"
+  },
   "files": [
     "dist",
     "README.md"
