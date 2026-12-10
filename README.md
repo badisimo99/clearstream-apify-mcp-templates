@@ -3,6 +3,7 @@
 [![Apify Profile](https://img.shields.io/badge/Apify-%40clearstream-00C2FF?style=for-the-badge)](https://apify.com/clearstream)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.badisimo99%2Fclearstream--mcp-111827?style=for-the-badge)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.badisimo99/clearstream-mcp)
 [![ClearStream Real-Time Web Data MCP connector](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/badisimo99/clearstream-apify-mcp-templates)
 [![Architecture](https://img.shields.io/badge/Architecture-256MB%20Pure--HTTP%20Standby-10B981?style=for-the-badge)](https://apify.com/clearstream)
 [![MCP Ready](https://img.shields.io/badge/MCP-20%20Native%20%2Fmcp%20Servers-8B5CF6?style=for-the-badge)](#30-second-mcp-setup)
 [![n8n Ready](https://img.shields.io/badge/n8n-Community%20Node%20%2B%208%20Workflows-EA4B71?style=for-the-badge)](#n8n-community-node--workflows)
@@ -28,7 +29,7 @@ Drop-in **Model Context Protocol (MCP)** server (`packages/clearstream-mcp`), **
 
 ## The Complete 20-Actor `@clearstream` Data API Suite
 
-All prices below are verified live Apify Store **FREE-tier** Pay-Per-Event rates (`/ 1k` items). Five Actors are **Live Now** on the public Apify Store; the remaining 15 are **Rolling Out Dec 9–11**.
+All prices below are verified live Apify Store **FREE-tier** Pay-Per-Event rates (`/ 1k` items). **10 Actors are Live Now** on the public Apify Store; the remaining 10 are **Rolling Out Dec 10–11**.
 
 | # | Actor (`clearstream/...`) | Status | Category | Live Price (`/ 1k`) | Key Advantage |
 | --- | --- | --- | --- | ---: | --- |
@@ -46,12 +47,12 @@ All prices below are verified live Apify Store **FREE-tier** Pay-Per-Event rates
 | **12** | [`youtube-shorts-viral-api`](https://apify.com/clearstream/youtube-shorts-viral-api) | Rolling Out Dec 9–11 | Video Intel | `$2.90` | Channel `/shorts`, keyword search & `viewsPerHour` viral velocity |
 | **13** | [`amazon-reviews-products-api`](https://apify.com/clearstream/amazon-reviews-products-api) | Rolling Out Dec 9–11 | E-Commerce | `$3.90` | 12 marketplaces, BSR, prices, variants & verified reviews (no login) |
 | **14** | [`email-verifier-smtp-mx-api`](https://apify.com/clearstream/email-verifier-smtp-mx-api) | Rolling Out Dec 9–11 | Lead Ops | `$0.69` | RFC syntax, typo fix, disposable/role, live MX/SPF/DMARC & optional SMTP probe (`enableSmtpCheck: false` default) |
-| **15** | [`ats-tech-jobs-boards-api`](https://apify.com/clearstream/ats-tech-jobs-boards-api) | Rolling Out Dec 9–11 | Recruiting | `$3.50` | 6-in-1 ATS jobs: Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Remotive + comp bands |
-| **16** | [`appstore-googleplay-reviews-api`](https://apify.com/clearstream/appstore-googleplay-reviews-api) | Rolling Out Dec 9–11 | Mobile Intel | `$0.09` | Unified Apple App Store + Google Play ratings, reviews & NPS buckets |
-| **17** | [`seo-technical-audit-ai-api`](https://apify.com/clearstream/seo-technical-audit-ai-api) | Rolling Out Dec 9–11 | SEO / GEO | `$4.90` | 50+ technical SEO signals, JSON-LD, AI-crawler `robots.txt` & `llms.txt` |
-| **18** | [`sitemap-llms-markdown-crawler-api`](https://apify.com/clearstream/sitemap-llms-markdown-crawler-api) | Rolling Out Dec 9–11 | AI / RAG | `$2.90` | Sitemap-first 256 MB Firecrawl-killer: Markdown, RAG chunks & `llms.txt` |
-| **19** | [`sec-edgar-filings-rag-api`](https://apify.com/clearstream/sec-edgar-filings-rag-api) | Rolling Out Dec 9–11 | Finance RAG | `$2.25` | Official SEC EDGAR 10-K/10-Q/8-K/Form 4/13F, XBRL financials & RAG |
-| **20** | [`shopify-store-products-intel-api`](https://apify.com/clearstream/shopify-store-products-intel-api) | Rolling Out Dec 9–11 | E-Commerce | `$0.79` | Full Shopify catalogs, discounts, theme, 45+ installed apps & pixels |
+| **15** | [`ats-tech-jobs-boards-api`](https://apify.com/clearstream/ats-tech-jobs-boards-api) | **Live Now** | Recruiting | `$3.50` | 6-in-1 ATS jobs: Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Remotive + comp bands |
+| **16** | [`appstore-googleplay-reviews-api`](https://apify.com/clearstream/appstore-googleplay-reviews-api) | Rolling Out Dec 11 | Mobile Intel | `$0.09` | Unified Apple App Store + Google Play ratings, reviews & NPS buckets |
+| **17** | [`seo-technical-audit-ai-api`](https://apify.com/clearstream/seo-technical-audit-ai-api) | **Live Now** | SEO / GEO | `$4.90` | 50+ technical SEO signals, JSON-LD, AI-crawler `robots.txt` & `llms.txt` |
+| **18** | [`sitemap-llms-markdown-crawler-api`](https://apify.com/clearstream/sitemap-llms-markdown-crawler-api) | **Live Now** | AI / RAG | `$2.90` | Sitemap-first 256 MB Firecrawl-killer: Markdown, RAG chunks & `llms.txt` |
+| **19** | [`sec-edgar-filings-rag-api`](https://apify.com/clearstream/sec-edgar-filings-rag-api) | **Live Now** | Finance RAG | `$2.25` | Official SEC EDGAR 10-K/10-Q/8-K/Form 4/13F, XBRL financials & RAG |
+| **20** | [`shopify-store-products-intel-api`](https://apify.com/clearstream/shopify-store-products-intel-api) | **Live Now** | E-Commerce | `$0.79` | Full Shopify catalogs, discounts, theme, 45+ installed apps & pixels |
 
 ---
 
@@ -59,10 +60,10 @@ All prices below are verified live Apify Store **FREE-tier** Pay-Per-Event rates
 
 ### Option 1 — Zero-Install Native OAuth Streamable-HTTP MCP (Recommended)
 
-Connect directly from Claude, Cursor, Windsurf, or any Streamable-HTTP MCP client with OAuth (no local Node.js setup required) for all 5 currently live public Store Actors:
+Connect directly from Claude, Cursor, Windsurf, or any Streamable-HTTP MCP client with OAuth (no local Node.js setup required) for all 10 currently live public Store Actors:
 
 ```text
-https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api
+https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api,clearstream/sitemap-llms-markdown-crawler-api,clearstream/shopify-store-products-intel-api,clearstream/sec-edgar-filings-rag-api,clearstream/ats-tech-jobs-boards-api,clearstream/seo-technical-audit-ai-api
 ```
 
 ### Option 2 — Local Stdio MCP via `npx` (GitHub)
