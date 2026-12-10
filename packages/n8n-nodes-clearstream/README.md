@@ -9,7 +9,7 @@ Official **n8n Community Node** exposing all **20 `@clearstream` pure-HTTP (`256
 This package is installed directly from GitHub source (not via npm registry):
 
 ```bash
-git clone https://github.com/badisimo99/clearstream-apify-mcp-templates.git
+git clone https://github.com/clearstream-api/clearstream-apify-mcp-templates.git
 cd clearstream-apify-mcp-templates/packages/n8n-nodes-clearstream
 npm run build
 npm link

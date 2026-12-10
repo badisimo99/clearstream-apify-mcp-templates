@@ -1,7 +1,7 @@
 # Clearstream Apify MCP & n8n Suite (`@clearstream` — 20 Pure-HTTP Data APIs)
 
 [![Apify Profile](https://img.shields.io/badge/Apify-%40clearstream-00C2FF?style=for-the-badge)](https://apify.com/clearstream)
-[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.badisimo99%2Fclearstream--mcp-111827?style=for-the-badge)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.badisimo99/clearstream-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.clearstream-api%2Fclearstream--mcp-111827?style=for-the-badge)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.clearstream-api/clearstream-mcp)
 [![ClearStream Real-Time Web Data MCP connector](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.badisimo99/clearstream-mcp)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/badisimo99/clearstream-apify-mcp-templates)
 [![Architecture](https://img.shields.io/badge/Architecture-256MB%20Pure--HTTP%20Standby-10B981?style=for-the-badge)](https://apify.com/clearstream)
@@ -19,7 +19,7 @@ Drop-in **Model Context Protocol (MCP)** server (`packages/clearstream-mcp`), **
 | Capability | Typical Headless Browser Scrapers | `@clearstream` Pure-HTTP + Standby MCP |
 | --- | --- | --- |
 | **Memory & Cold Start** | `2–4 GB` RAM (`15–45s` Chromium boot) | **`256 MB` RAM (`<1–5s`, zero cold-start in Standby)** |
-| **MCP Integration** | Requires external wrapper / slow batch polling | **Zero-install OAuth Streamable-HTTP (`mcp.apify.com`) + `github:badisimo99/clearstream-mcp` stdio** |
+| **MCP Integration** | Requires external wrapper / slow batch polling | **Zero-install OAuth Streamable-HTTP (`mcp.apify.com`) + `github:clearstream-api/clearstream-mcp` stdio** |
 | **Account / Cookie Risk** | Requires session cookies or logins | **Zero login, zero cookies, zero upstream API keys** |
 | **Pricing** | `$2–$100 / 1,000` + heavy compute fees | **`$0.09–$4.90 / 1,000` Pay-Per-Event** (up to 40% volume discounts) |
 | **Failure Billing** | Charges compute even on empty/blocked runs | **`$0` charged on failed, blocked, or empty items** |
@@ -76,7 +76,7 @@ https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearst
   "mcpServers": {
     "clearstream": {
       "command": "npx",
-      "args": ["-y", "github:badisimo99/clearstream-mcp"],
+      "args": ["-y", "github:clearstream-api/clearstream-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
       }
