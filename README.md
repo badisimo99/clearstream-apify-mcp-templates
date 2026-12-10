@@ -76,7 +76,7 @@ https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearst
   "mcpServers": {
     "clearstream": {
       "command": "npx",
-      "args": ["-y", "github:clearstream-api/clearstream-mcp"],
+      "args": ["-y", "clearstream-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
       }

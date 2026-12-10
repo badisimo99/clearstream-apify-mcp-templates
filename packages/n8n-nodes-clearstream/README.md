@@ -2,11 +2,13 @@
 
 Official **n8n Community Node** exposing all **20 `@clearstream` pure-HTTP (`256 MB` RAM, zero-login, Standby-ready) Apify Data APIs** (`$0.09–$4.90 / 1k`, `$0` on failed/empty items) natively inside n8n workflows.
 
-> **Status:** 5 Actors are **Live Now** on the public Apify Store (`youtube-transcript-chapters-mcp`, `linkedin-jobs-realtime-api`, `google-ads-transparency-api`, `linkedin-company-scraper-api`, `youtube-channel-search-api`); the remaining 15 are **Rolling Out Dec 9–11**.
+> **Status:** 10 Actors are **Live Now** on the public Apify Store (`youtube-transcript-chapters-mcp`, `linkedin-jobs-realtime-api`, `google-ads-transparency-api`, `linkedin-company-scraper-api`, `youtube-channel-search-api`); the remaining 15 are **Rolling Out Dec 9–11**.
 
-## Installation (Local GitHub Source)
+## Installation (npm — Official n8n Community Node)
 
-This package is installed directly from GitHub source (not via npm registry):
+Install directly inside n8n via **Settings → Community Nodes → Install → `n8n-nodes-clearstream`**, or via CLI (`npm install n8n-nodes-clearstream`).
+
+### Local GitHub Development:
 
 ```bash
 git clone https://github.com/clearstream-api/clearstream-apify-mcp-templates.git
