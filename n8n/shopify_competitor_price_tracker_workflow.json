@@ -1,25 +1,114 @@
 {
-  "name": "Clearstream — Shopify Competitor Catalog, Price & App Stack Monitor",
+  "name": "Monitor Shopify Competitor Price Drops, Best-Sellers & App Stacks to Sheets & Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## Clearstream Shopify Competitor Price, Discount & App Stack Tracker\n\n1. Configure **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Add competitor store URLs in **Fetch Shopify Products & Apps Intel** (`$0.79/1k`, pure-HTTP).\n3. Filters discounted SKUs (`maxDiscountPercent > 0`) alongside detected Shopify theme, 45+ apps, and ad pixels.",
-        "height": 200,
-        "width": 520
+        "content": "## Shopify Competitor Price Drop, Best-Seller & App Stack Monitor\n\n### What this workflow does\nAutomatically tracks competitor Shopify storefronts on a daily schedule without headless browsers:\n- Pulls product catalogs, live **best-seller rankings**, variant prices, and discount percentages\n- Detects **Shopify themes, 45+ installed apps/pixels**, homepage contact emails, and B2B lead scores\n- Filters for newly discounted products (`onlyNewItems: true` skips unchanged items at `$0`)\n- Logs every active deal to **Google Sheets** and posts a clean summary to **Slack**\n\n### Who it's for\nE-commerce brands, DTC growth teams, pricing analysts, and Shopify lead-gen agencies.",
+        "height": 360,
+        "width": 440,
+        "color": 4
       },
-      "id": "sticky-setup",
+      "id": "note-overview",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        120,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup (3 Minutes)\n\n1. **Apify API Token (Free $5/mo credit, no card):**\n   - Sign up at https://apify.com/clearstream/shopify-store-products-intel-api\n   - Create an **HTTP Header Auth** credential in n8n:\n     - **Name:** `Authorization`\n     - **Value:** `Bearer YOUR_APIFY_API_TOKEN`\n2. **Edit `Configure Competitor Stores`:** Replace sample store URLs with your competitors and set `minDiscountPercent`.\n3. **Connect Google Sheets & Slack:** Select your target spreadsheet and alert channel (or disable either output node).",
+        "height": 340,
+        "width": 430,
+        "color": 5
+      },
+      "id": "note-setup",
       "name": "Setup Instructions",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [180, 50]
+      "position": [
+        600,
+        -140
+      ]
     },
     {
-      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] } },
-      "id": "schedule",
-      "name": "Daily",
+      "parameters": {
+        "content": "## Filtering & Output\n\n- **Filter Active Discounts** keeps only products meeting your minimum discount threshold.\n- **Format Deal Record** normalizes fields so Sheets and Slack stay clean and consistent.\n- **Cost Control:** Uses pure-HTTP 256 MB Apify extraction (`$0.79 / 1,000 products`) with `onlyNewItems: true` so unchanged items incur `$0`.",
+        "height": 240,
+        "width": 430,
+        "color": 6
+      },
+      "id": "note-output",
+      "name": "Output & Cost Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "node-schedule",
+      "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [220, 320]
+      "position": [
+        160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-1",
+              "name": "storeUrls",
+              "value": "={{ [\"https://www.allbirds.com\", \"https://www.gymshark.com\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-2",
+              "name": "maxProductsPerStore",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "cfg-3",
+              "name": "minDiscountPercent",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "cfg-4",
+              "name": "onlyNewItems",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-config",
+      "name": "Configure Competitor Stores",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        300
+      ]
     },
     {
       "parameters": {
@@ -29,31 +118,247 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={ \"storeUrls\": [\"https://www.allbirds.com\", \"https://www.colourpop.com\"], \"maxProductsPerStore\": 50 }",
-        "options": { "timeout": 120000 }
+        "jsonBody": "={{ JSON.stringify({ storeUrls: $json.storeUrls, maxProductsPerStore: $json.maxProductsPerStore, includeBestSellers: true, includeStoreIntel: true, onlyNewItems: $json.onlyNewItems }) }}",
+        "options": {
+          "timeout": 120000
+        }
       },
-      "id": "shopify-fetch",
-      "name": "Fetch Shopify Products & Apps Intel",
+      "id": "node-apify-shopify",
+      "name": "Fetch Shopify Products & Store Intel",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [500, 320]
+      "position": [
+        660,
+        300
+      ],
+      "notes": "Pure-HTTP 256 MB Apify Actor (clearstream/shopify-store-products-intel-api). Set HTTP Header Auth: Authorization = Bearer YOUR_APIFY_TOKEN."
     },
     {
       "parameters": {
         "conditions": {
-          "number": [{ "value1": "={{ $json.maxDiscountPercent || 0 }}", "operation": "larger", "value2": 0 }]
-        }
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-disc",
+              "leftValue": "={{ Number($json.maxDiscountPercent || 0) }}",
+              "rightValue": "={{ Number($('Configure Competitor Stores').first().json.minDiscountPercent || 10) }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       },
-      "id": "filter-discounts",
+      "id": "node-filter",
       "name": "Filter Active Discounts",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
-      "position": [780, 320]
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-1",
+              "name": "detectedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "out-2",
+              "name": "storeDomain",
+              "value": "={{ $json.storeDomain || $json.domain || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-3",
+              "name": "productTitle",
+              "value": "={{ $json.title || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-4",
+              "name": "priceUsd",
+              "value": "={{ $json.minPrice ?? $json.price ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-5",
+              "name": "discountPercent",
+              "value": "={{ $json.maxDiscountPercent || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "out-6",
+              "name": "bestSellerRank",
+              "value": "={{ $json.bestSellerRank ?? 'N/A' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-7",
+              "name": "installedApps",
+              "value": "={{ Array.isArray($json.detectedApps) ? $json.detectedApps.join(', ') : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-8",
+              "name": "storeEmails",
+              "value": "={{ Array.isArray($json.emails) ? $json.emails.join(', ') : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-9",
+              "name": "leadScore",
+              "value": "={{ $json.leadScore || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-10",
+              "name": "productUrl",
+              "value": "={{ $json.url || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format",
+      "name": "Format Deal Record",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Deals",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-sheets",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ `Shopify Price Drop (${$json.discountPercent}% off): *${$json.productTitle}* on ${$json.storeDomain} — $${$json.priceUsd} (Best-Seller Rank: ${$json.bestSellerRank})\\nApps: ${$json.installedApps || 'n/a'}\\n${$json.productUrl}` }}",
+        "otherOptions": {}
+      },
+      "id": "node-slack",
+      "name": "Notify Slack Channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        420
+      ]
     }
   ],
   "connections": {
-    "Daily": { "main": [[{ "node": "Fetch Shopify Products & Apps Intel", "type": "main", "index": 0 }]] },
-    "Fetch Shopify Products & Apps Intel": { "main": [[{ "node": "Filter Active Discounts", "type": "main", "index": 0 }]] }
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Configure Competitor Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Competitor Stores": {
+      "main": [
+        [
+          {
+            "node": "Fetch Shopify Products & Store Intel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Shopify Products & Store Intel": {
+      "main": [
+        [
+          {
+            "node": "Filter Active Discounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Active Discounts": {
+      "main": [
+        [
+          {
+            "node": "Format Deal Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Deal Record": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Slack Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
-  "settings": { "executionOrder": "v1" }
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
 }
